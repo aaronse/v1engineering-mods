@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "portfolio-card-v1",
+  "repo": "v1engineering-mods",
+  "repoPath": "E:/git/v1engineering-mods",
+  "origin": "https://github.com/aaronse/v1engineering-mods",
+  "generatedAt": "2026-11-15",
+  "generatedBy": "claude-opus-5",
+  "stateOfProjectDoc": "docs/state/2026-11-15-V1ENGINEERING-MODS-STATE-OF-PROJECT.md",
+  "workLedger": "research/scout/v1engineering-mods-work-scout.json",
+  "oneLine": "Public four-year collection of V1 Engineering machine mods, build logs and BOMs — LowRider 3/4, MP3DP v4/v5, ZenXY v3, MPCNC-TNG, plus controller and firmware notes — read by the V1E forum community and gated by one hand-run link checker.",
+  "domain": ["3d-printing", "cnc", "hardware-mods", "build-documentation", "bom"],
+  "stack": ["markdown", "openscad", "powershell", "python", "klipper", "fusion-360", "gcode", "github-pages"],
+  "status": "active",
+  "lastCommit": "2026-11-09",
+  "maturity": "shipped",
+  "gate": "Nothing witnesses this repo: the one checker it owns runs only by hand, its best version has been uncommitted for 111 days while the committed docs describe it as shipped, and the flagship ZenXY v3 BOM fails that checker eight days after being published as machine-verified — so every claim here is trusted on faith.",
+  "licence": "MIT at the root (LICENSE, 2022), contradicted inside the tree by CC BY-SA 4.0 (zenxy-v3/README.md:253, 'matching the V1 Engineering docs') and CC BY-NC-SA 4.0 over a fork of a third party's model (lowrider3/strut-plate-variable/README.md:38). Third-party geometry under mp3dp-v4/mods (BTT sensor, rowokii spool holder, niget2002 filament guide, Voron parts) carries no recorded upstream URL or terms. Treat nothing here as MIT-reusable without checking the folder.",
+  "reusable": [
+    {
+      "name": "check-links.ps1",
+      "kind": "tooling",
+      "path": "tools/check-links.ps1",
+      "what": "PowerShell 7 link checker for markdown and HTML: live HEAD-then-GET, redirect detection that catches renamed shop products, offline grounding of v1e.com/products/<handle> against a local catalog.json, and a MANUAL class that refuses to call an Amazon 2xx healthy. Parallel across hosts but strictly sequential within one, with a per-host delay, an honest user-agent, no retry after 403/429/503, and a 24h cache. Problems-only output, -Json, exit 1 on BROKEN or UNGROUNDED. Verified by running: 66 links on zenxy-v3/README.md in about 40s, exit 1.",
+      "reuseMode": "copy",
+      "maturity": "real"
+    },
+    {
+      "name": "Confidence-marked pre-release BOM",
+      "kind": "pattern",
+      "path": "zenxy-v3/README.md",
+      "what": "A shopping plan for an unreleased design where every line carries a confidence mark (stated by the designer / inferred and unconfirmed / unknown), a 'do not buy the maybe parts yet' warning, an explicit what-we-don't-know-yet list, a wrong-part column shown only so readers recognise the part family, and upstream affiliate links left pointing at the designer rather than the author. The best documentation pattern in the repo and portable to any BOM written ahead of a release.",
+      "reuseMode": "reference",
+      "maturity": "real"
+    },
+    {
+      "name": "export-components.py",
+      "kind": "tooling",
+      "path": "mp3dp-v4/scripts/export-components.py",
+      "what": "Fusion 360 add-in script that bulk-exports top-level bodies to STL with per-part rotation applied so parts land print-ready, plus substring include/exclude filters and an export-count safety cap. Hardcodes its target folder near the top; change that line before running.",
+      "reuseMode": "copy",
+      "maturity": "real"
+    },
+    {
+      "name": "MP3DP v4 Klipper configuration",
+      "kind": "config",
+      "path": "mp3dp-v4/klipper/printer.cfg",
+      "what": "A 1013-line working Klipper config for an enclosed MP3DP v4 with an EBB36 CAN toolhead and BIQU H2 Revo: macros for START_PRINT, PRIME_LINE with ooze control, exclude_object, z_tilt, plus inline comments carrying the reasoning and dates for individual values. The most-revised file in the repo. Three values are explicitly marked unknown (rotation_distance, pressure_advance, z_tilt positions), so read the comments before copying a number.",
+      "reuseMode": "reference",
+      "maturity": "real"
+    },
+    {
+      "name": "Per-mod documentation layout",
+      "kind": "pattern",
+      "path": "mp3dp-v4/mods/filament-guide",
+      "what": "The one folder in the repo documented to the house standard: README with a print-these parts table of STL and G-code links, STORY-LOG.md recording the failure that forced the revision, specs/<vendor>/SOURCE.md marking third-party reference geometry as not-for-printing with its provenance, and archive/ for superseded versions. The layout itself is worth copying; its Maker Galaxy federation is not finished, see traps.",
+      "reuseMode": "copy",
+      "maturity": "real"
+    }
+  ],
+  "contracts": [
+    {
+      "name": "check-links.ps1 exit code",
+      "what": "Exit 1 if any link is BROKEN or UNGROUNDED, else 0; BLOCKED (401/403/429/503) and MANUAL never fail the run. The gate contract any hook or CI must honour."
+    },
+    {
+      "name": "V1E parts library catalog.json",
+      "what": "tools/check-links.ps1 -LibraryPath consumes E:/git/new-zenxy/models/library/v1e/catalog.json (111 products) as ground truth for whether a v1e.com product handle exists. The path is hardcoded in the script's .EXAMPLE and both READMEs, and the snapshot carries no collection date."
+    },
+    {
+      "name": "storylog SPEC.md log format",
+      "what": "E:/git/storylog/SPEC.md is the only authority for STORY-LOG.md. This repo's one log predates the schema: storylog verify warns, and no pre-commit hook runs it."
+    },
+    {
+      "name": "Maker Galaxy federated project layout",
+      "what": "aza-makergalaxy owns the layout (project.json with generated parameters, STORY-DECISIONS.md, STORY-LOG-INDEX.md, flat entry model file). mp3dp-v4/mods/filament-guide adopted the story-log and folder half only."
+    },
+    {
+      "name": "V1E upstream attribution",
+      "what": "Amazon links are reused from the official V1E docs and carry Ryan's vicicn-20 associate tag rather than the author's; forum links carry ?u=azab2c. Deliberate, and it must survive any edit."
+    }
+  ],
+  "relatedRepos": ["new-zenxy", "aza-makergalaxy", "storylog", "azab2c-private", "v1e-vnext"],
+  "traps": [
+    "HEAD's tools/check-links.ps1 has no MANUAL class at all: a clone gets a checker that reports an Amazon 2xx as OK, which is exactly the false clean bill the committed docs warn about. Copy the working tree, or commit it first (V1E-W2).",
+    "The offline grounding check cannot detect a delisted product, only one that was never in the snapshot. Proved on 2026-11-15: all three 404 handles in the ZenXY BOM are present in the library snapshot and were caught only by live HTTP. tools/README.md:31 claims otherwise.",
+    "The published zenxy-v3/README.md says 'All links in this file are machine-verified' (line 70) and had three dead V1E shop links and ten renamed forum slugs eight days after that line was committed.",
+    "lowrider3/strut-plate-variable is CC BY-NC-SA 4.0 and forked from a third party's Printables model, despite the repo's root MIT. 1224 generated SVGs, 27 MB, 63% of tracked files. Not reusable under MIT, and its stated consumer (the official LR3 calculator) no longer links it.",
+    "Third-party geometry under mp3dp-v4/mods (BTT smart filament sensor, rowokii spool holder, niget2002 filament guide, Voron parts) is redistributed with no recorded upstream URL or licence; specs/btt-smart-filament-sensor/SOURCE.md:8 says so explicitly.",
+    "mp3dp-v4/mods/filament-guide's Maker Galaxy alignment is a seam: no project.json, no STORY-DECISIONS.md, no STORY-LOG-INDEX.md, no .scad, and nothing in aza-makergalaxy references this repo. It is federated nowhere.",
+    "The one STORY-LOG.md is pre-schema (storylog verify warns, exit 0), has no decisions file or decisions: header key, and its single **Shot:** routed line is a TODO that nothing harvests. The repo has no AGENTS.md or CLAUDE.md to carry the format snippet.",
+    "No index here is a map. The root README omits 11 of 16 populated top-level sections including all 425 files of mp3dp-v4; lowrider4/README.md:7 tells the reader to assume it is stale; 15 folders holding about 90 files are named in no markdown file at all; index.md is a fourth, oldest index.",
+    "GitHub Pages is switched on and live. The site root serves the literal word 'test' from index.html (1402 days), index.md is published as a stale 2023 index, and mp3dp-v4/test.md publishes an inline script tag. Anything added at the repo root is published.",
+    "Two committed scrape snapshots (lowrider4/mods/find-step-files/example-files-200.html:159, example-models.htm:936) republish another site's public front-end configuration. Not the owner's secrets, but not the repo's to redistribute either.",
+    "lowrider4/mods/find-step-files scrapes Printables with unpinned requests, cloudscraper, playwright and beautifulsoup4, last touched 2025-04-21, and its own README calls scrapers like this brittle. Its durable deliverable is the .step file list already in that README, not the script.",
+    "The milling-settings tables in lowrider3/README.md and lowrider4/README.md are community-sourced from named forum members and verified by nobody, in a layout that reads like a specification.",
+    "mp3dp-v4/scripts/export-components.py writes to a hardcoded absolute path (a models/ folder that does not exist in this repo) and overwrites existing files without asking.",
+    "Four paths were uncommitted as of 2026-11-15 and were left untouched: modified tools/README.md and tools/check-links.ps1 (the MANUAL work), untracked lowrider4/mods/drag-chain/drag-chain.scad and lowrider4/mods/vac-hose/drag-vac-hose.MD. The last two have no git history anywhere."
+  ],
+  "onFire": []
+}
