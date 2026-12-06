@@ -1,0 +1,19 @@
+#!/bin/sh
+# Link gate: check every staged .md/.MD file with tools/check-links.ps1.
+# Fails the commit on a non-zero exit (BROKEN/UNGROUNDED). BLOCKED, MANUAL and
+# REDIRECT exit 0 and never fail it.
+# Enable once per clone: git config core.hooksPath .githooks
+# Skip (e.g. offline): git commit --no-verify
+
+files=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.[mM][dD]$')
+[ -z "$files" ] && exit 0
+
+lib="${V1E_LIBRARY:-E:/git/new-zenxy/models/library/v1e}"
+set --
+if [ -d "$lib" ]; then set -- -LibraryPath "$lib"; fi
+
+# one argument per line; splits on newlines only
+IFS='
+'
+# shellcheck disable=SC2086
+pwsh -NoProfile -File tools/check-links.ps1 $files "$@"

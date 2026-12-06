@@ -2,15 +2,15 @@ Sharing notes for a ZenXY **v3** build.  v3 is not released yet — this is a *p
 
 # <big>ZenXY v3</big> <small>— CoreXY Sand Table</small>
 
-**Do not buy the "maybe" parts yet.**  Ryan is [sourcing parts for an initial round of kits](https://forum.v1e.com/t/zenxy-build/54481/9), and design/BOM is still subject to change.  Buying early is how you end up with a drawer of 10mm idlers you can't use.
+**Do not buy the "maybe" parts yet.**  Ryan is [sourcing parts for an initial round of kits](https://forum.v1e.com/t/zenxy-v3-build/54481/9), and design/BOM is still subject to change.  Buying early is how you end up with a drawer of 10mm idlers you can't use.
 
-Follow along / ask in the [ZenXY Build forum topic](https://forum.v1e.com/t/zenxy-build/54481?u=azab2c).
+Follow along / ask in the [ZenXY Build forum topic](https://forum.v1e.com/t/zenxy-v3-build/54481?u=azab2c).
 
 <mark style=opacity:0.4>&nbsp;**Note:** Until official v3 docs exist, the [ZenXY v2 docs](https://docs.v1e.com/zenxy/) are the best reference.  Most of v2 (belt routing concept, magnet/ball, sand, pattern software, firmware, starting gcode) carries straight over.  The motion hardware is what changed.</mark>
 
 ## What we know so far
 
-From [Ryan / @vicious1, post #9](https://forum.v1e.com/t/zenxy-build/54481/9?u=azab2c) (2026-07):
+From [Ryan / @vicious1, post #9](https://forum.v1e.com/t/zenxy-v3-build/54481/9?u=azab2c) (2026-07):
 
 - Design is **"98% done"**, tested for more than short runs.  No beta round planned.
 - Goals were: **easier to build, easier to drop into a table, and easier to set the endstops**.
@@ -45,11 +45,11 @@ Fastener count dropping from ~46 to ~26, and 19 loose V wheels becoming 2 pre-as
 
 | What | Where |
 |---|---|
-| Official design files | <mark>Not released yet</mark> — watch [forum topic](https://forum.v1e.com/t/zenxy-build/54481?u=azab2c) and [V1E ZenXY shop collection](https://www.v1e.com/collections/zenxy) |
+| Official design files | <mark>Not released yet</mark> — watch [forum topic](https://forum.v1e.com/t/zenxy-v3-build/54481?u=azab2c) and [V1E ZenXY shop collection](https://www.v1e.com/collections/zenxy) |
 | ZenXY v2 docs (best current reference) | [docs.v1e.com/zenxy](https://docs.v1e.com/zenxy/) · [v2 assembly](https://docs.v1e.com/zenxy/zen2assm1/) · [v2 calculator](https://docs.v1e.com/zenxy/zen2calculator/) |
 | ZenXY v2 source | [GitHub + STEP files](https://github.com/V1EngineeringInc/ZenXY-v2) |
 | Unofficial v3 CAD explorer (fan art, *not* a build reference) | [v1e.makergalaxy.com/zenxy/design](https://v1e.makergalaxy.com/zenxy/design) |
-| Jamie's belt-routing exploration | [post #12](https://forum.v1e.com/t/zenxy-build/54481/12?u=azab2c), built on [big_arm](https://vector76.github.io/big_arm/twin.html) |
+| Jamie's belt-routing exploration | [post #12](https://forum.v1e.com/t/zenxy-v3-build/54481/12?u=azab2c), built on [big_arm](https://vector76.github.io/big_arm/twin.html) |
 | Pattern software | [Sandify](https://sandify.org/) ([source](https://github.com/jeffeb3/sandify), [tip the author](https://liberapay.com/jeffeb3/)) |
 | Vector-art patterns | [Inkscape + EggBot + Estlcam](https://forum.v1e.com/t/artistic-designs-with-inkscape-eggbot-tools-and-estlcam/6302) |
 
@@ -89,7 +89,7 @@ These are unchanged from v2 or generic enough to be safe.  Everything here is a 
 
 ## Wait — v3-specific, not stocked yet
 
-Ryan is [sourcing kit parts now](https://forum.v1e.com/t/zenxy-build/54481/9?u=azab2c).  **None of these exist in the V1E shop as of this writing** — I checked the whole catalog, there is no 6mm belt, 6mm idler, 6mm pulley, 50×50 block or V-slot extrusion SKU.  The "Nearest V1E part" column is the *10mm* v2 equivalent, shown so you can see the part family.  **Do not buy the 10mm ones for a v3 build.**
+Ryan is [sourcing kit parts now](https://forum.v1e.com/t/zenxy-v3-build/54481/9?u=azab2c).  **None of these exist in the V1E shop as of this writing** — I checked the whole catalog, there is no 6mm belt, 6mm idler, 6mm pulley, 50×50 block or V-slot extrusion SKU.  The "Nearest V1E part" column is the *10mm* v2 equivalent, shown so you can see the part family.  **Do not buy the 10mm ones for a v3 build.**
 
 |QTY  |Description             |Comment                          |Nearest V1E part (WRONG width for v3) |
 |-----|------------------------|---------------------------------|----------------------------|
@@ -119,8 +119,8 @@ Expect a **ZenXY v3 hardware bundle** and **printed parts set** to appear the wa
 [sh12]: https://www.v1e.com/products/20t-idler-gt2-10mm
 [sh13]: https://www.v1e.com/products/idler-10mm-20t-5mm-bore
 [sh14]: https://www.v1e.com/products/pulley-16-tooth-gt2-10mm
-[sh15]: https://www.v1e.com/products/v-wheel
-[sh16]: https://www.v1e.com/products/zenxy-v2-hardware-bundle
+[sh15]: https://www.v1e.com/products/50mm-v-wheel-plate-set
+[sh16]: https://www.v1e.com/products/zenxy-v3-hardware-kit
 
 [az2]: https://amzn.to/3FcxGlE
 [az4]: https://amzn.to/2hPecOB
@@ -136,7 +136,7 @@ Expect a **ZenXY v3 hardware bundle** and **printed parts set** to appear the wa
 
 ## Printed Parts
 
-<mark>TODO:</mark> ❓ Not released.  Expect a "ZenXY v3 Printed Parts Set" in the shop alongside the hardware kit, as with [v2](https://www.v1e.com/products/zenxy-v2-printed-parts-set).
+<mark>TODO:</mark> ❓ Not released.  Expect a "ZenXY v3 Printed Parts Set" in the shop alongside the hardware kit, as with [v2](https://www.v1e.com/products/zenxy-v3-printed-parts-set).
 
 Printing guidance from v2 that will almost certainly still apply:
 
@@ -195,7 +195,7 @@ v2 tips worth carrying forward:
 
 # <big>Table</big>
 
-See the [v2 example table](https://docs.v1e.com/zenxy/#example-table) and its [Fusion 360 file](https://a360.co/3wNh68T) for proportions and glass mounting ideas.  Also [srcnet's point](https://forum.v1e.com/t/zenxy-build/54481/3?u=azab2c) — this one is flat enough to hang on a wall if you swap sand for a pen, and [MakerJim's](https://forum.v1e.com/t/zenxy-build/54481/4?u=azab2c) — flip it over and mount a laser.
+See the [v2 example table](https://docs.v1e.com/zenxy/#example-table) and its [Fusion 360 file](https://a360.co/3wNh68T) for proportions and glass mounting ideas.  Also [srcnet's point](https://forum.v1e.com/t/zenxy-v3-build/54481/3?u=azab2c) — this one is flat enough to hang on a wall if you swap sand for a pen, and [MakerJim's](https://forum.v1e.com/t/zenxy-v3-build/54481/4?u=azab2c) — flip it over and mount a laser.
 
 # <big>Build Log / Status</big>
 
@@ -218,7 +218,7 @@ See the [v2 example table](https://docs.v1e.com/zenxy/#example-table) and its [F
 
 # <big>Community</big>
 
-- [ZenXY Build](https://forum.v1e.com/t/zenxy-build/54481?u=azab2c) — the main v3 topic
+- [ZenXY Build](https://forum.v1e.com/t/zenxy-v3-build/54481?u=azab2c) — the main v3 topic
 - [ZenXY v2 builds](https://forum.v1e.com/tag/zenxy) — plenty of table/glass/sand lessons that still apply
 
 ---
@@ -232,6 +232,8 @@ A BOM whose links 404 is worse than no BOM, so every external link here is check
 ```
 
 It does three things: live HTTP check, redirect detection (catches renamed/merged shop products), and an **offline grounding check** — any `v1e.com/products/<handle>` link whose handle is missing from the local V1E parts library gets flagged, which catches BOM links to products that quietly stopped existing.
+
+A pre-commit hook (`.githooks/pre-commit`) runs the checker on every staged `.md` file and refuses the commit on a BROKEN or UNGROUNDED link.  Enable it once per clone with `git config core.hooksPath .githooks`; `git commit --no-verify` skips it for an offline commit.
 
 Output is problems-only by default, so it is cheap to paste back into an LLM.  `-All` for the full list.
 
